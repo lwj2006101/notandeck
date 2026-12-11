@@ -36,10 +36,10 @@ interface AiIntegrationViewProps {
 type ClientPreset = 'antigravity' | 'cursor' | 'claude'
 
 const BRIEF_SAMPLES = [
-  '赛博朋克雨夜孤立霓虹人物 9:16 电影竖版海报',
-  '极简法式香水瓶静物 3:4 小红书高级感封面',
-  '暗调电子乐黑胶唱片 1:1 专辑封面',
-  '科技产品发布会 16:9 横版主视觉大留白头图',
+  '复古酒红胶片与邮票拼贴 16:9 横签视觉排版',
+  '冰蓝半透三圆叠层 16:9 潮流平面海报',
+  '3:4 小红书高级感多框拼贴画报封面',
+  '1:1 极简几何叠层黑胶专辑封套',
 ]
 
 const MCP_SERVER_PATH =
@@ -328,7 +328,7 @@ export function AiIntegrationView({
             type="text"
             value={brief}
             onChange={(e) => setBrief(e.target.value)}
-            placeholder="例如：极简香水静物 3:4 小红书高级感封面，大留白..."
+            placeholder="例如：复古酒红胶片拼贴 16:9 横签，或 3:4 多框排版..."
             className="w-full bg-[#fafaf9] border border-[#d6d6d2] focus:border-[#0f0f0f] px-3.5 py-2.5 text-sm text-[#0f0f0f] focus:outline-none transition-colors"
           />
           <div className="flex flex-wrap items-center gap-1.5">

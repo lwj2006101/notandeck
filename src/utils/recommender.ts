@@ -116,27 +116,27 @@ const ASPECT_HINTS: Array<{ ratio: AspectRatio; patterns: RegExp[]; label: strin
 const MOTION_HINTS: Array<{ motion: CompositionMotion; patterns: RegExp[]; label: string }> = [
   {
     motion: 'diagonal-slice',
-    patterns: [/斜切|穿插|锋利|冲击|破界|分裂|机甲|赛博|刀锋|slash|slice|blade|shear|brutalist/i],
+    patterns: [/斜切|穿插|梯带|斜带|锋利|冲击|破界|分裂|斜角|slash|slice|blade|ladder|film|shear|brutalist/i],
     label: '契合「斜切穿插」视觉冲击力',
   },
   {
     motion: 'center-focus',
-    patterns: [/居中|中心|对称|聚焦|仪式|神圣|拱门|圣光|特写|香水|单品|center|symmetry|spotlight|monolith|altar/i],
+    patterns: [/居中|中心|对称|聚焦|三圆|叠圆|圆环|拱门|双幕|菱框|center|symmetry|circle|orb|ring|spotlight|monolith/i],
     label: '契合「中心聚焦」主视觉凝视',
   },
   {
     motion: 'golden-ratio',
-    patterns: [/留白|黄金|极简|日系|新中式|山水|孤独|呼吸|意境|文字区|minimal|negative space|golden|zen|quiet/i],
+    patterns: [/留白|黄金|极简|非对称|呼吸|三分|悬臂|大白场|minimal|negative space|golden|asymmetric|quiet/i],
     label: '契合「黄金分割」大留白呼吸感',
   },
   {
     motion: 'diagonal-axis',
-    patterns: [/动感|速度|轨迹|飞翼|斜光|攀升|阶梯|动态|汽车|运动|diagonal|dynamic|kinetic|motion|speed|beam/i],
+    patterns: [/动感|速度|轨迹|斜翼|斜光|攀升|阶梯|动态|菱形|diagonal|dynamic|kinetic|motion|speed|beam/i],
     label: '契合「对角线」动势引导',
   },
   {
     motion: 'layered-collage',
-    patterns: [/拼贴|胶片|手账|叠层|多图|画框|刊物|暗房|杂志页|collage|layered|film|dossier|zine|frame/i],
+    patterns: [/拼贴|胶片|手账|叠层|多图|画框|半透|悬浮卡|排版|画报|封套|collage|layered|film|frame|card|deck/i],
     label: '契合「叠层拼贴」多卡面叙事',
   },
 ]
@@ -187,7 +187,7 @@ export function recommendSkeletons({
   const wantsLowKey = /暗黑|暗调|夜|赛博|剧场|霓虹|电影感|史诗|悬疑|神秘|黑胶|cyber|dark|night|noir|neon|moody|cinema/i.test(
     text
   )
-  const wantsHighKey = /极简|高调|清新|留白|日系|白昼|素雅|静物|香水|杂志|minimal|bright|clean|editorial|white|airy/i.test(
+  const wantsHighKey = /极简|高调|清新|留白|亮底|白场|素雅|画报|杂志|minimal|bright|clean|editorial|white|airy/i.test(
     text
   )
   const wantsSoftDepth = /虚化|柔焦|雾|景深|朦胧|氛围|氛围感|mist|blur|bokeh|fog|atmosphere/i.test(

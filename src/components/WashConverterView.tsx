@@ -248,7 +248,7 @@ export function WashConverterView({ onToast }: WashConverterViewProps) {
 
         <div className="inline-flex items-center gap-1.5 bg-white border border-[#dfdfd9] px-3 py-1.5 text-[11px] text-[#40403d]">
           <ShieldCheck className="w-3.5 h-3.5 text-[#0f0f0f]" />
-          <span>纯前端 Canvas 本地运算 · 图片绝不上传服务器</span>
+          <span>纯前端本地浏览器运算 · 你的图片绝不会上传或出现在公共图库中</span>
         </div>
       </div>
 
@@ -363,21 +363,21 @@ export function WashConverterView({ onToast }: WashConverterViewProps) {
                       onClick={() => handleLoadSample('poster')}
                       className="py-1.5 px-2 text-[11px] border border-[#dfdfd9] hover:border-[#0f0f0f] bg-[#fafaf9] text-[#2b2b2b] transition-colors cursor-pointer"
                     >
-                      日落海报 3:4
+                      拼贴海报 3:4
                     </button>
                     <button
                       type="button"
                       onClick={() => handleLoadSample('cinema')}
                       className="py-1.5 px-2 text-[11px] border border-[#dfdfd9] hover:border-[#0f0f0f] bg-[#fafaf9] text-[#2b2b2b] transition-colors cursor-pointer"
                     >
-                      电影剧照 16:9
+                      横签版式 16:9
                     </button>
                     <button
                       type="button"
                       onClick={() => handleLoadSample('editorial')}
                       className="py-1.5 px-2 text-[11px] border border-[#dfdfd9] hover:border-[#0f0f0f] bg-[#fafaf9] text-[#2b2b2b] transition-colors cursor-pointer"
                     >
-                      专辑封面 1:1
+                      唱片封套 1:1
                     </button>
                   </div>
                 </div>

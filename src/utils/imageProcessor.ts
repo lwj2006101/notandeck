@@ -69,112 +69,86 @@ export function createBuiltInSampleImage(
   const { width: w, height: h } = canvas
 
   if (preset === 'poster') {
-    // Sunset coastal poster with bold typography & textured sea details
-    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.65)
-    sky.addColorStop(0, '#1e3a5f')
-    sky.addColorStop(0.5, '#d96b43')
-    sky.addColorStop(1, '#f4d38c')
-    ctx.fillStyle = sky
-    ctx.fillRect(0, 0, w, h)
-
-    // Glowing sun
-    ctx.fillStyle = '#fff3cf'
-    ctx.beginPath()
-    ctx.arc(w * 0.36, h * 0.32, w * 0.2, 0, Math.PI * 2)
-    ctx.fill()
-
-    // Diagonal mountain range & foreground cliff
-    ctx.fillStyle = '#3b2d47'
-    ctx.beginPath()
-    ctx.moveTo(0, h * 0.62)
-    ctx.lineTo(w * 0.55, h * 0.44)
-    ctx.lineTo(w, h * 0.58)
-    ctx.lineTo(w, h)
-    ctx.lineTo(0, h)
-    ctx.closePath()
-    ctx.fill()
-
-    ctx.fillStyle = '#12131c'
-    ctx.beginPath()
-    ctx.moveTo(w * 0.45, h)
-    ctx.lineTo(w * 0.64, h * 0.38)
-    ctx.lineTo(w * 0.88, h * 0.38)
-    ctx.lineTo(w, h * 0.52)
-    ctx.lineTo(w, h)
-    ctx.closePath()
-    ctx.fill()
-
-    // Simulated fine waves & clutter text (to showcase detail erasure!)
-    ctx.strokeStyle = 'rgba(255,245,220,0.45)'
-    ctx.lineWidth = 2
-    for (let y = h * 0.65; y < h * 0.94; y += 11) {
-      ctx.beginPath()
-      ctx.moveTo(w * 0.06, y)
-      ctx.lineTo(w * 0.42, y + 3)
-      ctx.stroke()
-    }
-
-    ctx.fillStyle = '#ffffff'
-    ctx.font = 'bold 54px sans-serif'
-    ctx.fillText('HORIZON 2026', 44, 110)
-    ctx.font = '20px sans-serif'
-    ctx.fillStyle = 'rgba(255,255,255,0.85)'
-    ctx.fillText('AUTUMN EXHIBITION · TOKYO / ZURICH', 46, 146)
-    ctx.fillText('09.18 — 11.24 · GALLERY ARCHIVE', 46, h - 42)
-    return { dataUrl: canvas.toDataURL('image/png'), label: '日落海报样图 (3:4)' }
-  }
-
-  if (preset === 'cinema') {
-    // Neon cyberpunk street shot with bright vertical sign & dark silhouette
+    // Editorial graphic collage poster with geometric planes, tilted film strip & typography clutter
     const bg = ctx.createLinearGradient(0, 0, w, h)
-    bg.addColorStop(0, '#090d1a')
-    bg.addColorStop(0.55, '#192a4d')
-    bg.addColorStop(1, '#3c1642')
+    bg.addColorStop(0, '#f4efe6')
+    bg.addColorStop(1, '#d8d2c7')
     ctx.fillStyle = bg
     ctx.fillRect(0, 0, w, h)
 
-    // Bright misty center glow
-    const glow = ctx.createRadialGradient(w * 0.56, h * 0.46, 15, w * 0.56, h * 0.46, 260)
-    glow.addColorStop(0, '#7df9ff')
-    glow.addColorStop(0.5, 'rgba(255,80,150,0.45)')
-    glow.addColorStop(1, 'rgba(10,12,24,0)')
-    ctx.fillStyle = glow
-    ctx.fillRect(0, 0, w, h)
-
-    // Perspective buildings
-    ctx.fillStyle = '#0d111e'
-    ctx.fillRect(0, 0, w * 0.28, h)
-    ctx.fillRect(w * 0.78, 0, w * 0.22, h)
-
-    // Diagonal light beam
-    ctx.fillStyle = 'rgba(255, 224, 130, 0.78)'
+    // Large circular focal disc
+    ctx.fillStyle = '#c84b31'
     ctx.beginPath()
-    ctx.moveTo(w * 0.34, 0)
-    ctx.lineTo(w * 0.48, 0)
-    ctx.lineTo(w * 0.72, h)
-    ctx.lineTo(w * 0.52, h)
-    ctx.closePath()
+    ctx.arc(w * 0.42, h * 0.34, w * 0.25, 0, Math.PI * 2)
     ctx.fill()
 
-    // Foreground figure silhouette
-    ctx.fillStyle = '#0a0b10'
-    ctx.beginPath()
-    ctx.arc(w * 0.54, h * 0.43, 38, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.fillRect(w * 0.48, h * 0.5, w * 0.12, h * 0.5)
+    // Heavy asymmetric graphic blocks
+    ctx.fillStyle = '#1d3557'
+    ctx.fillRect(w * 0.14, h * 0.44, w * 0.56, h * 0.4)
 
-    // Fine window lights (clutter to wash out)
-    ctx.fillStyle = '#ff6b9d'
-    for (let row = 40; row < h - 40; row += 28) {
-      ctx.fillRect(36, row, 52, 10)
-      ctx.fillRect(108, row, 44, 10)
-      ctx.fillRect(w - 140, row, 64, 10)
+    // Tilted ribbon sash
+    ctx.save()
+    ctx.translate(w * 0.5, h * 0.52)
+    ctx.rotate(-0.28)
+    ctx.fillStyle = '#141414'
+    ctx.fillRect(-w * 0.65, -48, w * 1.3, 96)
+    ctx.restore()
+
+    // Frosted translucent overlay card
+    ctx.fillStyle = 'rgba(255, 250, 242, 0.84)'
+    ctx.fillRect(w * 0.34, h * 0.36, w * 0.52, h * 0.32)
+
+    // Fine decorative stripes & clutter typography (to demonstrate erasure)
+    ctx.strokeStyle = 'rgba(20, 20, 20, 0.35)'
+    ctx.lineWidth = 2
+    for (let y = h * 0.72; y < h * 0.92; y += 10) {
+      ctx.beginPath()
+      ctx.moveTo(w * 0.14, y)
+      ctx.lineTo(w * 0.46, y)
+      ctx.stroke()
     }
 
+    ctx.fillStyle = '#141414'
+    ctx.font = 'bold 52px sans-serif'
+    ctx.fillText('GRAPHIC 26', 44, 108)
+    ctx.font = '20px sans-serif'
+    ctx.fillStyle = '#3d3d3d'
+    ctx.fillText('NOTAN COMPOSITION STUDY · VOL.04', 46, 144)
+    ctx.fillText('ARCHIVE / SWISS EDITORIAL', 46, h - 42)
+    return { dataUrl: canvas.toDataURL('image/png'), label: '拼贴海报样图 (3:4)' }
+  }
+
+  if (preset === 'cinema') {
+    // Graphic widescreen banner with overlapping translucent circles & tonal blocks
+    const bg = ctx.createLinearGradient(0, 0, w, h)
+    bg.addColorStop(0, '#102138')
+    bg.addColorStop(0.55, '#d6e4f0')
+    bg.addColorStop(1, '#3b526b')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, w, h)
+
+    ctx.fillStyle = '#14233c'
+    ctx.fillRect(36, 36, 180, 180)
+    ctx.fillRect(w - 220, h - 200, 180, 164)
+
+    const circles = [0.36, 0.5, 0.64]
+    circles.forEach((cxRatio, idx) => {
+      ctx.fillStyle = 'rgba(20, 32, 52, 0.72)'
+      ctx.beginPath()
+      ctx.arc(w * cxRatio, h * 0.5, 118, 0, Math.PI * 2)
+      ctx.fill()
+      if (idx === 2) {
+        ctx.strokeStyle = '#ffffff'
+        ctx.lineWidth = 5
+        ctx.stroke()
+      }
+    })
+
+    // Typography clutter to wash out
     ctx.fillStyle = '#ffffff'
-    ctx.font = 'bold 40px sans-serif'
-    ctx.fillText('NEON DRIFT // EP.04', 48, h - 46)
-    return { dataUrl: canvas.toDataURL('image/png'), label: '电影场景样图 (16:9)' }
+    ctx.font = 'bold 38px sans-serif'
+    ctx.fillText('TRIPLE ORB BANNER // 04', 48, h - 44)
+    return { dataUrl: canvas.toDataURL('image/png'), label: '横签版式样图 (16:9)' }
   }
 
   // Editorial square album cover
