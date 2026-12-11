@@ -1,0 +1,42 @@
+# 素构 NotanDeck — AI Monochrome Composition Deck
+
+> Pure client-side, zero-backend Notan monochrome composition skeleton archive (60 curated SVG blueprints) + local HTML5 Canvas Image-to-Skeleton Washer + anti-color-pollution AI prompts.
+> Live Site: https://lwj2006101.github.io/notandeck/
+
+## Machine-Readable Endpoints
+- Full Catalog Index (JSON): https://lwj2006101.github.io/notandeck/api/skeletons.json
+- Agent Skill (Markdown): https://lwj2006101.github.io/notandeck/skill/SKILL.md
+- Example MCP Config (JSON): https://lwj2006101.github.io/notandeck/mcp/mcp_config.example.json
+
+## Catalog Summary (60 Skeletons)
+- Aspect Ratios:
+  - 16:9 (1920x1080 2x PNG export): 15 skeletons
+  - 3:4  (1200x1600 2x PNG export): 15 skeletons
+  - 9:16 (1080x1920 2x PNG export): 15 skeletons
+  - 1:1  (1600x1600 2x PNG export): 15 skeletons
+- Compositional Motions:
+  - diagonal-slice (斜切穿插)
+  - center-focus (中心聚焦)
+  - golden-ratio (黄金分割)
+  - diagonal-axis (对角线)
+  - layered-collage (叠层拼贴)
+
+## URL Deep-Link Grammar
+Open any skeleton or preset directly in the web studio:
+- /?tab=gallery|wash|ai-hub
+- /?ratio=3:4&motion=golden-ratio&q=极简
+- /?skeleton=sk-34-02&flipX=1&invert=1&blur=30&contrast=1.25&lang=en&model=flux
+
+## Browser Runtime JS API
+When running in a browser, inspect `window.__LAYOUT_SKELETON_HUB__`:
+- `.listSkeletons({ aspectRatio, motion, keyTone, query, limit })`
+- `.recommend(brief, { aspectRatio, motion, count })`
+- `.getPrompt({ idOrCode, subject, style, colorPalette, model, language, invert })`
+- `.getSvg(idOrCode, { flipX, flipY, invert, blur, contrast })`
+- `.openSkeleton(idOrCode, adjustments)`
+- `.switchTab('gallery' | 'wash' | 'ai-hub')`
+
+## Local Stdio MCP Server
+Run via Node: `node mcp/dist/server.mjs`
+Tools: search_skeletons, recommend_skeletons, get_skeleton_detail, render_skeleton_png, build_anti_pollution_prompt, wash_image_to_skeleton, build_web_deeplink.
+Resources: skeleton://catalog, skeleton://guide/notan

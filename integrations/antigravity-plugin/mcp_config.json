@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "layout-skeleton-hub": {
+      "command": "node",
+      "args": [
+        "C:/Users/Administrator/.gemini/antigravity/scratch/layout-skeleton-hub/mcp/dist/server.mjs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "layout-skeleton-hub",
+  "displayName": "素构 NotanDeck",
+  "version": "1.0.0",
+  "description": "60-item Notan monochrome layout skeleton library, local image-to-skeleton washer, 2x PNG renderer, and anti-color-pollution AI prompt builder.",
+  "homepage": "https://lwj2006101.github.io/notandeck/",
+  "repository": "https://github.com/lwj2006101/notandeck",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "为「赛博雨夜人物 9:16 电影海报」推荐最合适的黑白灰构图骨架并导出 2x PNG",
+    "用在线洗图器工具把本地参考海报洗成 4 阶黑白灰骨架图，并生成 Flux 防污染提示词",
+    "筛选 3:4 黄金分割大留白骨架，生成小红书极简香水静物图垫图链接与中英文 Prompt"
+  ]
+}
