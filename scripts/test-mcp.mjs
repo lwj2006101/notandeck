@@ -80,6 +80,8 @@ async function run() {
     const renderMeta = JSON.parse(renderRes.content[0].text)
     assert.equal(renderMeta.width, 1920)
     assert.equal(renderMeta.height, 1080)
+    assert.equal(renderMeta.artifactRole, 'intermediate_layout_reference_only')
+    assert.match(renderMeta.nextStep, /image-generation|image-generator/i)
     assert.equal(renderRes.content[1].type, 'image')
     assert.equal(renderRes.content[1].mimeType, 'image/png')
 

@@ -194,6 +194,22 @@ export function AiIntegrationView({
     }
   }
 
+  const handleCopyAgentBrief = () => {
+    const cleanBrief = brief.trim() || BRIEF_SAMPLES[0]
+    const topIds = recommendations.map((r) => `${r.skeleton.id} (${r.skeleton.title})`).join('、')
+    const agentPrompt = `请使用「素构 NotanDeck」(${siteBaseUrl}/ ，索引 ${siteBaseUrl}/api/skeletons.json ；如已连接 layout-skeleton-hub MCP 可直接调用)，按以下意图为我直接生成真实全彩成品图（不要停在黑白骨架图！）：
+
+创作主题与要求：${cleanBrief}
+可参考候选骨架：${topIds}
+
+请严格按 4 步执行：
+1. 调用 recommend_skeletons 选定构图骨架（若做多张系列图，请保持统一画风与色彩方案并选用不重复的构图动线）；
+2. 调用 render_skeleton_png 导出 2x 黑白灰参考垫图（它只是中间构图草图，不是最终图片）；
+3. 调用 build_anti_pollution_prompt 合成主题前置的防色彩污染提示词；
+4. 立即将垫图 PNG 路径与防污染提示词传给你的生图工具（如 image-generator），渲染并交付最终的真实全彩成品图。`
+    copyText(agentPrompt, 'agent-full-flow', '全流程 AI 生图指令')
+  }
+
   return (
     <main className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
       {/* Studio Intro Strip */}
@@ -245,7 +261,21 @@ export function AiIntegrationView({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyAgentBrief}
+              className="inline-flex items-center gap-1.5 bg-[#0f0f0f] hover:bg-[#262626] text-white px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors"
+              title="一键复制给 AI 助手：选构图 → 导垫图 → 自动生出真实全彩成片"
+            >
+              {copiedId === 'agent-full-flow' ? (
+                <Check className="w-3 h-3" />
+              ) : (
+                <Copy className="w-3 h-3" />
+              )}
+              复制全流程 AI 生图指令
+            </button>
+
             <div className="inline-flex border border-[#d6d6d2] bg-[#fafaf9] p-0.5 text-[11px]">
               {(
                 [

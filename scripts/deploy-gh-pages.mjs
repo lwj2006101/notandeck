@@ -9,7 +9,9 @@ const distDir = path.join(rootDir, 'dist')
 const tmpDeployDir = path.join(rootDir, '.tmp-gh-pages-deploy')
 
 function run(cmd, args, cwd = rootDir) {
-  execFileSync(cmd, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' })
+  const isWinBatch = process.platform === 'win32' && cmd === 'npm'
+  const executable = isWinBatch ? 'npm.cmd' : cmd
+  execFileSync(executable, args, { cwd, stdio: 'inherit', shell: isWinBatch })
 }
 
 async function main() {

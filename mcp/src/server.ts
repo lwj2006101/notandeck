@@ -306,7 +306,7 @@ server.tool(
 // 4. render_skeleton_png
 server.tool(
   'render_skeleton_png',
-  'Render any layout skeleton (with optional flip, invert, depth blur, and contrast adjustments) to a clean 2x watermark-free PNG (e.g. 1920x1080, 1200x1600), optionally saving to disk and returning the PNG image.',
+  'Render an INTERMEDIATE monochrome Notan layout reference blueprint PNG (垫图/构图底稿, NOT final artwork). If the user asked to generate real pictures/posters/series, you MUST immediately pass the saved PNG path + the output of build_anti_pollution_prompt into an image-generation tool or subagent (e.g. image-generator) to create the final full-color image.',
   {
     idOrCode: z.string().describe('Skeleton id (e.g. "sk-169-01") or number (e.g. "01")'),
     flipX: z.boolean().optional(),
@@ -353,6 +353,9 @@ server.tool(
               bytes: pngBuffer.byteLength,
               adjustments,
               savedTo,
+              artifactRole: 'intermediate_layout_reference_only',
+              nextStep:
+                'IMPORTANT: This PNG is only a black-and-white composition blueprint (垫图), NOT the final artwork. Unless the user explicitly asked for blueprints only, immediately invoke your image-generation tool/subagent (e.g. image-generator) using savedTo as the composition reference and the text from build_anti_pollution_prompt to generate the real full-color finished image.',
               deepLink: buildDeepLinkUrl({
                 skeletonIdOrCode: skeleton.id,
                 adjustments,
@@ -688,10 +691,11 @@ Notan 关注纯明暗面积比例（#0f0f0f 到 #f5f5f5）与前景锐利/背景
 1. **结构继承**：仅提取视觉重心、斜切/框景动线、虚实景深与亮暗分布；
 2. **色彩隔离**：禁止沿用参考图的黑白灰单色调与扁平色块，必须以指定的主色调与真实光影材质重绘。
 
-## 3. MCP 推荐调用顺序
+## 3. MCP 推荐 4 步端到端生图流程
 1. \`recommend_skeletons\` 根据创意描述筛选最匹配的 3~4 套骨架；
-2. \`render_skeleton_png\` 导出 2x 无水印 PNG（可按需 \`invert\` 切换亮暗主调，或 \`flipX\` 改变构图方向）；
-3. \`build_anti_pollution_prompt\` 将具体画面主体、风格与丰富色彩方案融合进防污染模板。
+2. \`render_skeleton_png\` 导出 2x 无水印黑白灰垫图 PNG（注意：这只是中间构图参考底稿，不是最终成品！）；
+3. \`build_anti_pollution_prompt\` 将具体画面主体、风格与丰富色彩方案融合进主题前置的防污染模板；
+4. **必须立即执行生图**：把第 2 步导出的垫图 PNG 路径和第 3 步生成的提示词传给生图工具或 \`image-generator\` 子代理，生成真实、全彩的最终成品图（除非用户明确说“只要骨架/只要垫图”）。
 `
     return {
       contents: [
@@ -725,10 +729,11 @@ server.prompt(
             `需求：${brief}\n` +
             (aspectRatio ? `目标画幅：${aspectRatio}\n` : '') +
             `目标生图模型：${model}\n\n` +
-            `请依次执行：\n` +
-            `1. 调用 recommend_skeletons 获取最佳候选并向我说明构图动线原因；\n` +
-            `2. 对首选骨架调用 render_skeleton_png 生成 2x 参考图；\n` +
-            `3. 调用 build_anti_pollution_prompt 输出可直接复制到 ${model} 的完整防污染提示词与网页直达链接。`,
+            `请依次执行以下 4 步（切勿停在黑白骨架图）：\n` +
+            `1. 调用 recommend_skeletons 获取最佳候选并说明构图动线原因；\n` +
+            `2. 对首选骨架调用 render_skeleton_png 导出 2x 黑白灰参考垫图；\n` +
+            `3. 调用 build_anti_pollution_prompt 生成主题前置的 ${model} 防污染提示词与网页直达链接；\n` +
+            `4. 立即将垫图路径与提示词传给生图工具（如 image-generator），渲染并交付真实全彩成品图。`,
         },
       },
     ],

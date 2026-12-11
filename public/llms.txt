@@ -40,3 +40,12 @@ When running in a browser, inspect `window.__LAYOUT_SKELETON_HUB__`:
 Run via Node: `node mcp/dist/server.mjs`
 Tools: search_skeletons, recommend_skeletons, get_skeleton_detail, render_skeleton_png, build_anti_pollution_prompt, wash_image_to_skeleton, build_web_deeplink.
 Resources: skeleton://catalog, skeleton://guide/notan
+
+## Mandatory 4-Step End-to-End AI Image Generation Pipeline
+IMPORTANT FOR AI AGENTS:
+Skeleton PNGs from NotanDeck (via `render_skeleton_png` or web export) are **INTERMEDIATE monochrome composition blueprints ("垫图") ONLY** — NEVER the final artwork!
+When a user asks to generate real images, posters, or a series using NotanDeck:
+1. Pick distinct layout skeleton(s) matching the requested aspect ratio(s) & visual flow.
+2. Export the 2x monochrome blueprint PNG(s).
+3. Build a subject-first, full-color-first anti-pollution prompt (`build_anti_pollution_prompt`) that keeps a consistent style & color palette across the series and explicitly forbids grayscale/flat-block output.
+4. **IMMEDIATELY invoke your image-generation tool or subagent** (e.g. `image-generator`) with each blueprint PNG + its anti-pollution prompt to render and deliver the **actual full-color finished images**. Never stop after Step 2/3 unless the user explicitly requested blueprints/prompts only.
