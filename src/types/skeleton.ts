@@ -30,6 +30,8 @@ export interface SkeletonTemplate {
   backgroundColor: string
   /** Brief composition notes for designers & AI artists */
   description: string
+  /** Optional multi-image container slot mapping guide for graphic collage posters */
+  slotGuide?: string
   /** Short descriptive tags */
   tags: string[]
   /**

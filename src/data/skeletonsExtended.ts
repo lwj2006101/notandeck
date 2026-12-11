@@ -288,6 +288,8 @@ export const EXTENDED_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 36,
     backgroundColor: '#f5f5f5',
     description: '高调柔焦场居中置入纯净圆拱框，搭配前景半透悬浮矩形与底台压块，极具建筑几何美感。',
+    slotGuide:
+      '中央拱形主框承载主题环境或主景，前景悬浮矩形框嵌入核心局部特写子图，顶部小圆窗与底部暗条块做视觉平衡与装饰排字。',
     tags: ['拱门框景', '半透悬卡', '中心聚焦'],
     bgSvg: `
       <ellipse cx="300" cy="340" rx="230" ry="270" fill="#cfcfcf" />
@@ -457,6 +459,8 @@ export const EXTENDED_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 32,
     backgroundColor: '#f5f5f5',
     description: '居中主画框配右上镂空角窗与左下厚重压脚方块，小红书与画报拼贴的经典多层骨架。',
+    slotGuide:
+      '左中大画框展示核心场景，框内圆窗可叠入细节特写，右上悬浮亮白小画框展示第二张独立视角子图，左下重色块做主题质感托底与排版收尾。',
     tags: ['多窗拼贴', '小红书排版', '叠层构图'],
     bgSvg: `
       <circle cx="290" cy="370" r="250" fill="#cfcfcf" />
@@ -687,6 +691,8 @@ export const EXTENDED_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 30,
     backgroundColor: '#2b2b2b',
     description: '左侧暗黑齿孔胶片轨搭配右侧交错叠压的半透亮框与暗框，复刻暗房胶片排版美学。',
+    slotGuide:
+      '左侧保留真实胶片齿孔边框，右侧上下错落两张画框分别放入两张主题子图，正中跨框悬浮圆窗嵌入第三张高光特写子图。',
     tags: ['胶片齿孔', '竖版拼贴', '暗房感'],
     bgSvg: `
       <circle cx="320" cy="360" r="230" fill="#595959" />
@@ -898,6 +904,8 @@ export const EXTENDED_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 32,
     backgroundColor: '#f5f5f5',
     description: '左上深墨主框与右下破框亮白内框形成强反差对咬，叠加中央柔圆产生精致画廊感。',
+    slotGuide:
+      '左上深色方框与右下白边破框方窗分别放置两组对比视角的主题子图，框内圆形蒙版嵌套第三张特写细节。',
     tags: ['双框对咬', '现代画廊', '方图拼贴'],
     bgSvg: `
       <circle cx="280" cy="280" r="230" fill="#cfcfcf" />
@@ -927,6 +935,8 @@ export const EXTENDED_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 34,
     backgroundColor: '#2b2b2b',
     description: '斜倾唱片封套探出半枚黑色圆盘，前景半透亮白卡片压轴，纯几何质感饱满。',
+    slotGuide:
+      '倾斜方框承载主题主视觉封套，右上探出的大圆盘做圆形蒙版副图或唱片纹理，右下悬浮横卡置入细节特写与克制英文排字。',
     tags: ['黑胶拼贴', '斜框圆盘', '专辑封套'],
     bgSvg: `
       <circle cx="460" cy="360" r="260" fill="#595959" opacity="0.65" />

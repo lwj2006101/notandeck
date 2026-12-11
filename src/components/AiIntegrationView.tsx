@@ -197,16 +197,16 @@ export function AiIntegrationView({
   const handleCopyAgentBrief = () => {
     const cleanBrief = brief.trim() || BRIEF_SAMPLES[0]
     const topIds = recommendations.map((r) => `${r.skeleton.id} (${r.skeleton.title})`).join('、')
-    const agentPrompt = `请使用「素构 NotanDeck」(${siteBaseUrl}/ ，索引 ${siteBaseUrl}/api/skeletons.json ；如已连接 layout-skeleton-hub MCP 可直接调用)，按以下意图为我直接生成真实全彩成品图（不要停在黑白骨架图！）：
+    const agentPrompt = `请使用「素构 NotanDeck」(${siteBaseUrl}/ ，索引 ${siteBaseUrl}/api/skeletons.json ；如已连接 layout-skeleton-hub MCP 可直接调用)，按「多图创意排版海报」方式为我直接生成真实全彩成品图（不要停在黑白骨架图，也不要压成普通单景实拍图！）：
 
 创作主题与要求：${cleanBrief}
 可参考候选骨架：${topIds}
 
 请严格按 4 步执行：
-1. 调用 recommend_skeletons 选定构图骨架（若做多张系列图，请保持统一画风与色彩方案并选用不重复的构图动线）；
-2. 调用 render_skeleton_png 导出 2x 黑白灰参考垫图（它只是中间构图草图，不是最终图片）；
-3. 调用 build_anti_pollution_prompt 合成主题前置的防色彩污染提示词；
-4. 立即将垫图 PNG 路径与防污染提示词传给你的生图工具（如 image-generator），渲染并交付最终的真实全彩成品图。`
+1. 调用 recommend_skeletons 选定多框/叠圆/斜带构图骨架（多张系列图请保持统一画风与配色并选用不重复的版式）；
+2. 调用 render_skeleton_png 导出 2x 黑白灰参考垫图（它只是多图组合排版蓝图，不是最终成片）；
+3. 调用 build_anti_pollution_prompt 合成保留多图画框结构且防黑白污染的提示词（把各个几何窗格填满同主题不同角度的子图，加精致胶片/邮票/网点/描边设计质感）；
+4. 立即逐张串行调用 image-generator（每次 1 张避免 429 限流），渲染并交付最终的真实全彩多图排版成品海报。`
     copyText(agentPrompt, 'agent-full-flow', '全流程 AI 生图指令')
   }
 

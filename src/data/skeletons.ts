@@ -86,6 +86,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 36,
     backgroundColor: '#f5f5f5',
     description: '斜置胶片梯形镂空穿插过柔焦明暗场，中央半透磨砂矩形与上下错位深灰方锚形成经典横签排版。',
+    slotGuide:
+      '倾斜胶片梯带各镂空格内嵌多张不同景别的主题子图；中央半透悬浮矩形做邮票锯齿/精致画框并可拼入 1-2 张核心特写子图；左上深色方窗嵌入独立主体胶片小图；右下深色块与柔焦背景铺陈主题氛围纹理、光斑与克制装饰排字。',
     tags: ['横签排版', '胶片梯带', '半透叠框'],
     bgSvg: `
       <rect x="-60" y="-60" width="460" height="460" fill="#595959" />
@@ -123,6 +125,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 32,
     backgroundColor: '#0f0f0f',
     description: '暗场丝滑光晕中三组大小悬殊的半透镂空框错位压叠，亮灰主框锁定横幅视觉焦点。',
+    slotGuide:
+      '左、中、右三组错位胶片画框分别嵌入 3 张不同景别的主题摄影子图，右侧亮白边框主画框放最核心视觉图并可嵌套小特写矩形，左下角小方格点缀细节切面。',
     tags: ['暗调拼贴', '镂空叠框', '半透层'],
     bgSvg: `
       <ellipse cx="620" cy="240" rx="340" ry="250" fill="#949494" opacity="0.6" />
@@ -185,6 +189,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 40,
     backgroundColor: '#f5f5f5',
     description: '丝滑柔焦方场衬托三枚半透深灰正圆横向叠透咬合，末圆施以极锐纯白描边环锁住核心焦点。',
+    slotGuide:
+      '左/中/右三枚横向交叠的圆形蒙版分别嵌入 3 张不同景别与材质的主题子图（叠交区域自然通透过渡），最右侧主圆保留锐利纯白外描边；柔焦角部块面铺陈渐变氛围、细腻半调网点、微弱光效与极简图形点缀。',
     tags: ['三圆叠透', '白描边环', '中心聚焦'],
     bgSvg: `
       <rect x="-60" y="-60" width="440" height="470" fill="#2b2b2b" />
@@ -245,6 +251,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 30,
     backgroundColor: '#f5f5f5',
     description: '高反差双色舞台以柔焦过渡衔接，跨界浮动的亮白卡面与半透暗框制造清晰层次感。',
+    slotGuide:
+      '左侧深底区做主题氛围与细小正方形缩略窗，中央跨界大白框嵌入主视觉画面及内部圆形特写蒙版，右侧上下错落两张小方框各放一组主题细节切面子图。',
     tags: ['分屏构图', '跨缝卡片', '画报横版'],
     bgSvg: `
       <rect x="-60" y="-60" width="440" height="660" fill="#0f0f0f" />
@@ -313,6 +321,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 34,
     backgroundColor: '#f5f5f5',
     description: '高调柔焦场中黑色主画框与倾斜半透磨砂框错落叠加，配以底部压脚锚块，极具画报排版美感。',
+    slotGuide:
+      '左上角小方窗放局部细节小图，大黑色主画框承载主题远景/主画面（内含圆形聚焦副窗），右下角倾斜半透磨砂框叠加独立特写卡片，底部深色锚条做排版收口与精致英文排字。',
     tags: ['小红书排版', '半透叠框', '斜框拼贴'],
     bgSvg: `
       <rect x="-40" y="-40" width="340" height="360" fill="#949494" opacity="0.55" />
@@ -374,6 +384,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 38,
     backgroundColor: '#f5f5f5',
     description: '左上黄金点柔焦灰圆与细锐圆环遥相呼应，右下阶梯黑块压稳四角重心，大面积留白呼吸感强。',
+    slotGuide:
+      '左上圆环视窗嵌入远景氛围或光影特写子图，右下阶梯色块与前景悬浮矩形各自嵌放 1-2 张核心主体特写子图，周边大片柔和留白保留平面呼吸感。',
     tags: ['黄金分割', '极简留白', '圆方对比'],
     bgSvg: `
       <circle cx="230" cy="296" r="185" fill="#595959" opacity="0.7" />
@@ -458,6 +470,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 32,
     backgroundColor: '#2b2b2b',
     description: '大小悬殊的斜置镂空画框叠压于暗调柔焦光斑之上，前景半透圆环串联整幅排版动线。',
+    slotGuide:
+      '左斜大亮框、右下斜置暗框与底部小方框分别嵌入 3 张不同主题子图，正中叠跨两框的半透圆形蒙版做局部特写串联，形成拍立得式多层拼贴。',
     tags: ['拼贴画框', '大小对比', '暗调排版'],
     bgSvg: `
       <ellipse cx="180" cy="240" rx="230" ry="260" fill="#949494" opacity="0.65" />
@@ -610,6 +624,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 32,
     backgroundColor: '#0f0f0f',
     description: '三幅宽银幕画框沿中轴交错垂落，明度自暗至亮递进，搭配跨框浮圆制造现代海报节奏。',
+    slotGuide:
+      '上、中、下三组错位横画框分别嵌入 3 张连贯叙事的主题子图，腰部半透圆形蒙版叠加细节特写，构成电影分镜长条拼贴海报。',
     tags: ['三联画框', '竖版拼贴', '胶片排版'],
     bgSvg: `
       <ellipse cx="270" cy="480" rx="280" ry="380" fill="#2b2b2b" />
@@ -700,6 +716,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 30,
     backgroundColor: '#f5f5f5',
     description: '贯穿全幅的深黑纵带、倾斜折面块与浮起亮卡穿插咬合，形成极富节奏感的竖版拼贴构成。',
+    slotGuide:
+      '右侧纵贯黑带做排版轴线与徽标窗口，斜向暗灰折面与前景倾斜亮框各自嵌入不同角度的主题子图，内部圆窗再嵌套一层特写细节。',
     tags: ['竖带穿插', '折面拼贴', '潮流刊物'],
     bgSvg: `
       <circle cx="150" cy="360" r="220" fill="#949494" opacity="0.62" />
@@ -850,6 +868,8 @@ export const CORE_SKELETONS: SkeletonTemplate[] = [
     defaultBlur: 32,
     backgroundColor: '#cfcfcf',
     description: '三层错位正方形封套沿对角线逐级放大且由浅入深，偏心半透圆盘点亮核心层次。',
+    slotGuide:
+      '三层逐级放大的正方形叠框各自展示不同色调或细节切面的主题子图，最前景白色方窗与中心圆盘聚焦核心主体特写。',
     tags: ['封套叠层', '灰阶递进', '方图画册'],
     bgSvg: `
       <circle cx="520" cy="270" r="250" fill="#f5f5f5" />

@@ -139,14 +139,14 @@ Run via Node: \`node mcp/dist/server.mjs\`
 Tools: search_skeletons, recommend_skeletons, get_skeleton_detail, render_skeleton_png, build_anti_pollution_prompt, wash_image_to_skeleton, build_web_deeplink.
 Resources: skeleton://catalog, skeleton://guide/notan
 
-## Mandatory 4-Step End-to-End AI Image Generation Pipeline
+## Mandatory 4-Step End-to-End AI Poster Generation Pipeline
 IMPORTANT FOR AI AGENTS:
-Skeleton PNGs from NotanDeck (via \`render_skeleton_png\` or web export) are **INTERMEDIATE monochrome composition blueprints ("垫图") ONLY** — NEVER the final artwork!
-When a user asks to generate real images, posters, or a series using NotanDeck:
-1. Pick distinct layout skeleton(s) matching the requested aspect ratio(s) & visual flow.
-2. Export the 2x monochrome blueprint PNG(s).
-3. Build a subject-first, full-color-first anti-pollution prompt (\`build_anti_pollution_prompt\`) that keeps a consistent style & color palette across the series and explicitly forbids grayscale/flat-block output.
-4. **IMMEDIATELY invoke your image-generation tool or subagent** (e.g. \`image-generator\`) with each blueprint PNG + its anti-pollution prompt to render and deliver the **actual full-color finished images**. Never stop after Step 2/3 unless the user explicitly requested blueprints/prompts only.
+1. **Multi-Image Graphic Collage Principle**: Every NotanDeck skeleton is an **editorial graphic poster / multi-image collage layout** where tilted film windows, overlapping circular masks, and floating translucent cards hold **multiple varied sub-images** of the same theme—DO NOT collapse it into one ordinary single-scene photo unless the user explicitly asks for a plain single photo.
+2. **Never Stop at Monochrome Skeletons**: Skeleton PNGs (via \`render_skeleton_png\` or web export) are **INTERMEDIATE layout blueprints ("垫图") ONLY**! When a user asks to generate real images/posters/series:
+   - Step 1: Pick distinct multi-frame layout skeleton(s).
+   - Step 2: Export the 2x monochrome blueprint PNG(s).
+   - Step 3: Build a multi-image graphic collage anti-pollution prompt (\`build_anti_pollution_prompt\`) that keeps every frame/mask while forbidding grayscale/blank-gray fills.
+   - Step 4: **IMMEDIATELY invoke your image-generation tool** (e.g. \`image-generator\`, sequentially 1 at a time for series to avoid HTTP 429) with each blueprint PNG + prompt to deliver the **full-color finished graphic posters**.
 `
   await writeFile(path.join(rootDir, 'public/llms.txt'), llmsTxt, 'utf8')
 

@@ -284,6 +284,7 @@ server.tool(
       adjustments: adj,
       tags: skeleton.tags,
       description: skeleton.description,
+      slotGuide: skeleton.slotGuide ?? null,
       prompt,
       deepLink: buildDeepLinkUrl({
         skeletonIdOrCode: skeleton.id,
@@ -355,7 +356,7 @@ server.tool(
               savedTo,
               artifactRole: 'intermediate_layout_reference_only',
               nextStep:
-                'IMPORTANT: This PNG is only a black-and-white composition blueprint (垫图), NOT the final artwork. Unless the user explicitly asked for blueprints only, immediately invoke your image-generation tool/subagent (e.g. image-generator) using savedTo as the composition reference and the text from build_anti_pollution_prompt to generate the real full-color finished image.',
+                'IMPORTANT: This PNG is an INTERMEDIATE multi-image graphic collage blueprint (多图组合排版垫图), NOT a single plain photo and NOT the final artwork. Unless the user explicitly asked for blueprints only, immediately invoke your image-generation tool/subagent (e.g. image-generator) ONE AT A TIME (sequentially to avoid HTTP 429) using savedTo as the layout frame blueprint and build_anti_pollution_prompt output to render a full-color multi-image graphic design poster/banner.',
               deepLink: buildDeepLinkUrl({
                 skeletonIdOrCode: skeleton.id,
                 adjustments,
@@ -684,18 +685,18 @@ server.resource(
     const guide = `# Notan 黑白灰构图与防色彩污染工作流指南
 
 ## 1. 什么是 Notan 骨架垫图？
-Notan 关注纯明暗面积比例（#0f0f0f 到 #f5f5f5）与前景锐利/背景柔焦的景深关系。将极简黑白灰骨架作为参考图喂给 Flux / Midjourney / 多模态生图模型时，AI 能精准继承空间重心、视点引导线和体块面积对比。
+NotanDeck 的骨架是**多图创意排版设计蓝图（Multi-Image Graphic Collage）**：画面中的倾斜梯带、叠透圆框、悬浮矩形框各自代表不同的子图蒙版容器，柔焦底面代表氛围纹理与过渡。它把“同一主题下多张不同景别的子图”按特殊几何结构组合成一张高审美平面海报或横签。
 
-## 2. 防色彩污染原则
-直接垫入灰度图时，生图模型容易把画风染成黑白素描或抽象平面色块。因此提示词中必须显式包含两段约束：
-1. **结构继承**：仅提取视觉重心、斜切/框景动线、虚实景深与亮暗分布；
-2. **色彩隔离**：禁止沿用参考图的黑白灰单色调与扁平色块，必须以指定的主色调与真实光影材质重绘。
+## 2. 防色彩污染原则（只去灰度，不毁排版）
+直接垫入灰度图时，最容易出现两种错误：要么染成黑白灰，要么把所有几何画框抹平变成普通单景实拍照。正确做法：
+1. **严格保留排版结构**：保留骨架中的斜带、叠圆、画框与白描边环，将多个几何容器分别填满同一主题的不同视角/特写子图，并搭配胶片孔、邮票齿边、半调网点等平面工艺质感；
+2. **彻底丢弃黑白灰颜色**：忽略黑白灰单色调与空白灰块，全部填充鲜活统一的全彩视觉。
 
 ## 3. MCP 推荐 4 步端到端生图流程
-1. \`recommend_skeletons\` 根据创意描述筛选最匹配的 3~4 套骨架；
-2. \`render_skeleton_png\` 导出 2x 无水印黑白灰垫图 PNG（注意：这只是中间构图参考底稿，不是最终成品！）；
-3. \`build_anti_pollution_prompt\` 将具体画面主体、风格与丰富色彩方案融合进主题前置的防污染模板；
-4. **必须立即执行生图**：把第 2 步导出的垫图 PNG 路径和第 3 步生成的提示词传给生图工具或 \`image-generator\` 子代理，生成真实、全彩的最终成品图（除非用户明确说“只要骨架/只要垫图”）。
+1. \`recommend_skeletons\` 根据创意描述筛选最匹配的 3~4 套多图排版骨架；
+2. \`render_skeleton_png\` 导出 2x 无水印黑白灰垫图 PNG（中间构图蓝图，不是最终成品）；
+3. \`build_anti_pollution_prompt\` 生成主题前置、保留多图画框结构的防污染提示词；
+4. **必须立即串行执行生图**：把第 2 步垫图 PNG 路径和第 3 步提示词传给 \`image-generator\`（每次 1 张串行调用，避免 HTTP 429 限流），生成真实全彩的多图创意排版海报成片。
 `
     return {
       contents: [
@@ -729,11 +730,11 @@ server.prompt(
             `需求：${brief}\n` +
             (aspectRatio ? `目标画幅：${aspectRatio}\n` : '') +
             `目标生图模型：${model}\n\n` +
-            `请依次执行以下 4 步（切勿停在黑白骨架图）：\n` +
-            `1. 调用 recommend_skeletons 获取最佳候选并说明构图动线原因；\n` +
-            `2. 对首选骨架调用 render_skeleton_png 导出 2x 黑白灰参考垫图；\n` +
-            `3. 调用 build_anti_pollution_prompt 生成主题前置的 ${model} 防污染提示词与网页直达链接；\n` +
-            `4. 立即将垫图路径与提示词传给生图工具（如 image-generator），渲染并交付真实全彩成品图。`,
+            `请依次执行以下 4 步（按多图创意排版海报方式输出，切勿停在黑白骨架图，也不要压成普通单景写真）：\n` +
+            `1. 调用 recommend_skeletons 获取最佳多框/叠圆/斜带构图骨架；\n` +
+            `2. 调用 render_skeleton_png 导出 2x 黑白灰参考垫图；\n` +
+            `3. 调用 build_anti_pollution_prompt 输出保留多图画框结构且防黑白污染的 ${model} 提示词；\n` +
+            `4. 立即将垫图路径与提示词传给 image-generator（多张时逐张串行调用），渲染并交付最终全彩的多图创意排版海报。`,
         },
       },
     ],

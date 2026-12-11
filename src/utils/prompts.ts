@@ -1,6 +1,7 @@
 import { MOTION_META } from '../data/skeletons'
 import type {
   AspectRatio,
+  CompositionMotion,
   PromptLanguage,
   PromptTargetModel,
   SkeletonAdjustments,
@@ -21,6 +22,32 @@ export interface PromptOptions {
   colorPalette?: string
 }
 
+const DEFAULT_SLOT_GUIDE_ZH: Record<CompositionMotion, string> = {
+  'diagonal-slice':
+    '斜切条带/镂空梯窗与悬浮半透画框分别承载多张不同视角的主题子图，交错穿插组合',
+  'center-focus':
+    '中心叠圆/拱窗/核心几何视窗作为主画面容器，可嵌套多张局部特写子图，四周柔焦场做纹理与氛围延展',
+  'golden-ratio':
+    '黄金锚点重块与圆环视窗各自承载核心特写与远景子图，大面积亮/暗留白区做呼吸感与高级版式延展',
+  'diagonal-axis':
+    '沿对角线排列的多组几何块面与棱框分别嵌入连贯叙事的多张主题切面子图',
+  'layered-collage':
+    '多层错位叠压的矩形画框、胶片格与悬浮卡片分别展示多张不同构图的主题子图，形成立体拼贴层次',
+}
+
+const DEFAULT_SLOT_GUIDE_EN: Record<CompositionMotion, string> = {
+  'diagonal-slice':
+    'tilted cutout bands/film windows and floating translucent frames each hold distinct sub-images of the theme at varied angles',
+  'center-focus':
+    'central overlapping circles, arches, or focal masks hold multi-layered subject shots while blurred corners provide ambient graphic texture',
+  'golden-ratio':
+    'golden-ratio anchor blocks and rings frame key close-ups and wide shots against generous editorial negative space',
+  'diagonal-axis':
+    'diagonal stepped blocks and skewed frames house sequential sub-images arranged along the dynamic corner-to-corner axis',
+  'layered-collage':
+    'staggered overlapping rectangular frames, film strips, and floating cards display multiple distinct shots in a cohesive graphic collage',
+}
+
 function formatSubjectClause(
   subject: string | undefined,
   style: string | undefined,
@@ -35,8 +62,9 @@ function formatSubjectClause(
 }
 
 /**
- * Generates Subject-First, Full-Color-First anti-color-pollution layout reference prompts
+ * Generates Multi-Image Graphic-Collage anti-color-pollution prompts
  * tailored for Flux, Midjourney, and multimodal image generation models (GPT-4o, Gemini, Seedream, etc.).
+ * Preserves all geometric frames/masks/ribbons as distinct photo containers while forbidding monochrome grayscale pollution.
  */
 export function buildAntiPollutionPrompt({
   language,
@@ -49,57 +77,69 @@ export function buildAntiPollutionPrompt({
   colorPalette,
 }: PromptOptions): string {
   const ratio = skeleton?.aspectRatio ?? customAspectRatio ?? '3:4'
-  const motionZh = skeleton ? MOTION_META[skeleton.motion].label : '黑白灰块面构成'
+  const motion = skeleton?.motion ?? 'layered-collage'
+  const motionZh = skeleton ? MOTION_META[skeleton.motion].label : '多框拼贴构成'
   const motionEn = skeleton
     ? MOTION_META[skeleton.motion].labelEn
-    : 'Notan value-mass composition'
+    : 'Multi-frame Notan collage'
+
+  const slotTextZh = skeleton?.slotGuide ?? DEFAULT_SLOT_GUIDE_ZH[motion]
+  const slotTextEn = DEFAULT_SLOT_GUIDE_EN[motion]
 
   const polarityNoteZh = adjustments?.invert
-    ? '（已反转明暗极性，请严格按当前图的亮暗分布安排主光与阴影）'
+    ? '（已反转明暗极性，请严格按当前图的亮暗分区安排视觉深浅）'
     : ''
   const polarityNoteEn = adjustments?.invert
-    ? ' (note: light-dark polarity has been inverted; follow the current bright/dark distribution strictly)'
+    ? ' (note: light-dark polarity has been inverted; follow the current bright/dark zone balance strictly)'
     : ''
 
   const mergedSubject = formatSubjectClause(subject, style, colorPalette, language)
 
   if (language === 'zh') {
     const subjectSlot =
-      mergedSubject ?? '【请替换为你想画的主题、人物/物体、风格与完整色彩方案】'
+      mergedSubject ?? '【请替换为你想表达的主题内容、摄影/插画风格与统一全彩配色】'
     const fluxSlot =
-      mergedSubject ?? '【在此输入你的画面主体、环境氛围、材质细节与丰富配色方案】'
+      mergedSubject ?? '【在此输入你的画面主题、多角度细节元素、艺术风格与丰富配色方案】'
     const uniSlot =
-      mergedSubject ?? '【在这里填写你的主体、场景、风格、光影与期望主色调】'
+      mergedSubject ?? '【在这里填写你的主题内容、多景别画面细节、画风与统一主色调】'
 
     if (model === 'midjourney') {
-      return `${subjectSlot}，严格参考所附构图骨架图的「${motionZh}」视觉动线、主体位置、前景虚实景深与明暗体块分布${polarityNoteZh}。彻底忽略参考图的黑白灰单色调与平面几何块面，以丰富自然的真实色彩、立体材质与光影重新渲染整个画面，无文字无边框无水印 --ar ${ratio} --iw 0.55`
+      return `高审美全彩多图创意排版海报与杂志拼贴设计，${subjectSlot}，严格按所附构图骨架的「${motionZh}」几何框架将多张不同视角的主题子图分别嵌进各个斜带窗口、叠透圆框与悬浮卡片中（${slotTextZh}）${polarityNoteZh}，保留清晰几何拼贴层次、胶片/邮票边缘、柔焦背景纹理与精致平面设计质感，彻底忽略参考图的黑白灰单色调与空灰填充，全彩高质感渲染，无乱码文字 --ar ${ratio} --iw 0.55`
     }
 
     if (model === 'flux') {
-      return `全彩高质感成片：${fluxSlot}。仅以参考图作为底层空间构图与明暗分布骨架（${motionZh}，${ratio}${polarityNoteZh}），精准对齐前景焦距、背景虚化与视点引导线；完全忽略参考图本身的灰度无色外观与抽象几何图形，禁止输出黑白灰、扁平色块、线框或界面边框，全部重绘为真实立体的自然色彩、丰富材质与电影级打光。`
+      return `全彩高审美多图创意排版视觉海报（非普通单景照片）：${fluxSlot}。严格把所附参考图作为多图平面拼贴骨架（${motionZh}，${ratio}${polarityNoteZh}），保留所有几何画框、斜带窗口、叠透圆形蒙版、悬浮卡片与白边描边结构，将多张不同景别的主题子图分别嵌入各个几何容器（${slotTextZh}），搭配精致的胶片/邮票/半调网点/柔光纹理完成整幅平面设计；仅丢弃参考图的黑白灰单色调与空灰块，禁止输出黑白灰或未填图的纯色方块，全部呈现真实鲜活的统一彩色视觉。`
     }
 
-    return `生成一张全彩真实成品画面：${uniSlot}。
-【构图参考约束（${motionZh} · ${ratio}）】：仅将所附黑白灰草图作为底层空间构图与明暗结构蓝图（严格继承主体位置、视觉重心、引导线方向、前景清晰与背景柔焦的景深层级，以及亮暗区域分布${polarityNoteZh}）。
-【防污染硬性要求】：彻底丢弃参考图的黑白灰单色调、纯色几何方块、线条框与平面海报感；将所有抽象块面完全转化为真实自然的立体场景、丰富鲜活的色彩、细腻光影与真实材质，画面纯净无文字、无边框、无水印。`
+    return `设计一张高审美、全彩的「多图创意排版视觉海报 / 平面拼贴横签」（注意：不是一张普通的单景实拍照片，而是由多张同一主题不同角度的子图按特殊几何结构组合而成的专业平面设计成品）：
+【主题内容与统一配色】：${uniSlot}。
+【严格遵循参考骨架的几何拼贴排版（${motionZh} · ${ratio}）${polarityNoteZh}】：
+- 严格保留参考图的每一个几何画框、斜带镂空、叠透圆框、悬浮矩形卡片、纯白描边环与柔焦明暗分区的位置和比例；
+- 将参考图中不同的几何区块视为多个独立的图片容器/蒙版：${slotTextZh}；
+- 结合精致的平面设计工艺细节（如胶片齿孔、邮票锯齿、清晰白边圆环、半透明磨砂层、细腻半调网点、柔焦光晕、纸张肌理与克制精致的英文装饰排版，禁止出现乱码中文）。
+【防黑白灰色彩污染（只去灰度，不毁排版）】：彻底丢弃参考图本身的黑白灰无色调与空白纯灰填充，把每个几何容器都填满鲜活、高饱和且和谐统一的真实彩色摄影/视觉素材，严禁输出黑白灰草图或空色块。`
   }
 
   const subjectSlotEn =
-    mergedSubject ?? '[YOUR SUBJECT, SCENE, ART STYLE, AND RICH COLOR PALETTE]'
+    mergedSubject ?? '[YOUR THEME, MULTI-ANGLE VISUAL ELEMENTS, STYLE, AND RICH COLOR PALETTE]'
   const fluxSlotEn =
-    mergedSubject ?? '[INSERT YOUR SUBJECT, ENVIRONMENT, LIGHTING, AND COLOR PALETTE HERE]'
+    mergedSubject ?? '[INSERT YOUR THEME, VARIED SHOT SUBJECTS, STYLE, AND UNIFIED COLOR PALETTE]'
   const uniSlotEn =
-    mergedSubject ?? '[DESCRIBE YOUR SUBJECT, SETTING, MOOD, AND COLOR PALETTE HERE]'
+    mergedSubject ?? '[DESCRIBE YOUR THEME, SUB-SHOTS, ART DIRECTION, AND UNIFIED COLOR PALETTE]'
 
   if (model === 'midjourney') {
-    return `${subjectSlotEn}, strictly following the attached layout skeleton's ${motionEn} visual flow, focal placement, foreground-to-background depth separation, and light-versus-shadow mass balance${polarityNoteEn}. Completely ignore the grayscale monochrome colors and flat geometric blocks of the reference image; render in full vibrant natural color, dimensional materials, and cinematic lighting, no text, no borders, no flat graphic blocks --ar ${ratio} --iw 0.55`
+    return `High-craft editorial graphic design poster and multi-image creative collage, ${subjectSlotEn}, strictly using the attached ${motionEn} layout blueprint so ${slotTextEn}${polarityNoteEn}, crisp geometric framing, film/stamp cutouts, frosted overlays, subtle halftone dots and soft ambient background textures, discard ONLY the monochrome grayscale colors and empty gray fills, vivid cohesive full color, no garbled text --ar ${ratio} --iw 0.55`
   }
 
   if (model === 'flux') {
-    return `Full-color high-craft final artwork: ${fluxSlotEn}. Use the attached reference image strictly as an underlying spatial composition and luminance blueprint (${motionEn}, aspect ratio ${ratio})${polarityNoteEn}, aligning focal weight, leading lines, and sharp-foreground vs. blurred-background depth. Completely disregard its monochrome grayscale appearance and flat geometric shapes—forbid black-and-white output, flat blocks, wireframes, or borders; render everything as dimensional real-world scenery with vibrant harmonious colors, rich textures, and cinematic lighting.`
+    return `Full-color editorial graphic design poster and multi-image collage banner (NOT a plain single snapshot): ${fluxSlotEn}. Strictly follow the attached reference image as a multi-frame graphic layout skeleton (${motionEn}, ${ratio}${polarityNoteEn})—preserve every geometric frame, tilted film window, overlapping circular mask, white ring border, and floating translucent card, filling each distinct shape with varied shots and close-ups of the theme (${slotTextEn}), enriched with refined paper/halftone/film-edge craft. Discard ONLY the grayscale monochrome palette and empty solid gray fills; forbid monochrome output or blank gray boxes; render every container in rich, harmonious full color.`
   }
 
-  return `Generate a full-color, fully realized final image depicting: ${uniSlotEn}.
-[Compositional Blueprint (${motionEn} · ${ratio})]: Use the attached monochrome sketch strictly for spatial layout, focal placement, directional flow, sharp foreground vs. softly blurred background depth, and light-versus-dark mass distribution${polarityNoteEn}.
-[Strict Anti-Pollution Rule]: Completely discard the reference sketch's grayscale/monochrome palette, solid geometric blocks, lines, and poster borders—translate every tonal zone into realistic 3D depth, vivid natural colors, nuanced lighting, and tactile textures with no text and no watermarks.`
+  return `Design a high-aesthetic, full-color multi-image graphic collage poster / editorial layout banner (IMPORTANT: NOT a plain single-scene photograph, but a cohesive graphic design composition combining multiple sub-images inside the skeleton's special geometric containers):
+[Theme & Unified Palette]: ${uniSlotEn}.
+[Strict Layout Blueprint (${motionEn} · ${ratio})${polarityNoteEn}]:
+- Preserve the exact positions, proportions, and layering of every geometric window, tilted film ladder, overlapping circular mask, crisp white outline ring, floating frosted card, and soft-blurred tonal zone from the reference skeleton;
+- Treat each geometric shape as a separate sub-image container/mask: ${slotTextEn};
+- Add tasteful graphic-design craft details (film perforations, postage-stamp edges, crisp white rings, frosted translucency, fine halftone dots, soft glow, subtle English typographic accents; no garbled Chinese text).
+[Anti-Grayscale Pollution (Strip Grayscale, Keep Layout)]: Completely discard the reference's black-and-white monochrome palette and blank gray fills—fill every container with vivid, cohesive full-color imagery, never leaving empty gray blocks.`
 }
